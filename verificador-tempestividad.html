@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verificador de tempestividad — RI y Queja (Ley 402)</title>
+<style>
+  :root{--navy:#14213d;--cyan:#0aa5c2;--ok:#1b7f3b;--bad:#b3261e;--warn:#9a6700;--bg:#f5f7fa;--card:#fff;--line:#d9dee7;--muted:#5b6475}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#1c2333;line-height:1.45}
+  header{background:var(--navy);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem}
+  header p{margin:4px 0 0;font-size:.85rem;opacity:.85}
+  main{max-width:880px;margin:0 auto;padding:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+  h2{font-size:1rem;margin:0 0 12px;color:var(--navy)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:4px}
+  input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:.95rem;background:#fff}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button{flex:1;min-width:120px;padding:9px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;font-size:.9rem}
+  .seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .hint{font-size:.78rem;color:var(--muted);margin-top:4px}
+  .btn{background:var(--cyan);color:#fff;border:0;padding:10px 18px;border-radius:6px;font-size:1rem;cursor:pointer;font-weight:600}
+  .verdict{font-size:1.3rem;font-weight:700;padding:12px;border-radius:8px;margin-bottom:12px}
+  .v-ok{background:var(--ok);color:#fff} .v-bad{background:var(--bad);color:#fff}
+  .verdict.big{font-size:1.6rem;text-align:center;padding:18px;letter-spacing:.5px} .v-warn{background:#fff4d6;color:var(--warn)}
+  .kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:.92rem}
+  .kv b{color:var(--muted);font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:10px}
+  th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+  tr.skip td{color:#9aa1ad}
+  tr.hl td{background:#eef9fb;font-weight:600}
+  .warns{margin:10px 0 0;padding-left:18px;color:var(--warn);font-size:.85rem}
+  details summary{cursor:pointer;font-weight:600;color:var(--navy)}
+  textarea{width:100%;min-height:80px;font-family:ui-monospace,monospace;font-size:.85rem;border:1px solid var(--line);border-radius:6px;padding:8px}
+  .hidden{display:none}
+  .esp{margin-top:12px;border:1px dashed var(--line);border-radius:8px;padding:10px 12px}
+  .esp textarea{min-height:60px}
+  footer{font-size:.75rem;color:var(--muted);text-align:center;padding:10px 0 24px}
+  footer a{color:var(--navy)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Verificador de tempestividad</h1>
+  <p>Recurso de Inconstitucionalidad y Recurso de Queja · Ley 402 CABA · Calendario judicial 2024–enero 2027</p>
+</header>
+<main>
+<p class="hint" style="margin:0 0 12px">Completá el bloque que necesites. Cada uno se calcula por separado.</p>
+<div class="card">
+  <h2>Recurso de Inconstitucionalidad (RI) · 10 días hábiles · gracia hasta las 09:30 hs del día hábil siguiente</h2>
+  <label>Notificación de la sentencia de la Sala</label>
+  <div class="seg" id="segRI">
+    <button data-v="NOTA" class="on">Ministerio legis (nota)</button>
+    <button data-v="CEDULA">Cédula</button>
+  </div>
+  <div class="hint" id="hintRI"></div>
+  <div class="grid" style="margin-top:12px">
+    <div><label id="lblFRI">Fecha de firma de la sentencia de la Sala</label><input type="date" id="fNotRI"></div>
+  </div>
+  <details class="esp" id="espRI">
+    <summary>Caso especial: publicación tardía en Lex100 y nota del letrado</summary>
+    <p class="hint">Solo si la Sala publicó la resolución en el sistema después de firmarla. La demora no desplaza la notificación: a la parte solo la salva haber dejado nota en cada día de nota hasta la publicación (acordadas CSJN 8/2012, 3/2015 punto 11, y 5/2020). Si dejó nota, queda notificada el primer martes o viernes hábil posterior a la publicación. Datos de la consulta pública del PJN: pestaña Actuaciones ("FIRMA DESPACHO") y pestaña Notas.</p>
+    <div class="grid">
+      <div><label>Publicación en Lex100 ("FIRMA DESPACHO")</label><input type="date" id="fPubRI"></div>
+      <div><label>Panel "Notas" de la consulta del PJN (pegar tal cual) o fechas sueltas</label><textarea id="notasRI" placeholder="04/11/2025	PÉREZ, JUAN	09:20 Hs, - 20...&#10;31/10/2025	PÉREZ, JUAN	09:04 Hs, - 20..."></textarea>
+        <div class="hint" id="notasInfoRI"></div>
+        <div id="letrBoxRI" class="hidden" style="margin-top:6px"><label>Letrado del recurrente</label><select id="letrRI"></select></div></div>
+    </div>
+  </details>
+  <h2 style="margin-top:16px">Interposición del recurso (firma digital del letrado)</h2>
+  <div class="grid">
+    <div><label>Fecha</label><input type="date" id="fIntRI"></div>
+    <div><label>Hora</label><input type="time" id="hIntRI" step="1"></div>
+  </div>
+  <div class="hint">Tomar la leyenda "Digitally signed by … Date: AAAA.MM.DD HH:MM:SS" de la página de cierre del escrito (petitorio / "Será Justicia").</div>
+  <div style="margin-top:14px"><button class="btn" id="goRI">Verificar Recurso de Inconstitucionalidad</button></div>
+  <div id="outRI" style="margin-top:14px"></div>
+</div>
+<div class="card">
+  <h2>Recurso de Queja (RQ) · 5 días hábiles · gracia hasta las 11:00 hs del día hábil siguiente</h2>
+  <label>Notificación de la resolución de la Sala que denegó el RI</label>
+  <div class="seg" id="segRQ">
+    <button data-v="NOTA" class="on">Ministerio legis (nota)</button>
+    <button data-v="CEDULA">Cédula</button>
+  </div>
+  <div class="hint" id="hintRQ"></div>
+  <div class="grid" style="margin-top:12px">
+    <div><label id="lblFRQ">Fecha de firma de la resolución de la Sala que denegó el RI</label><input type="date" id="fNotRQ"></div>
+  </div>
+  <details class="esp" id="espRQ">
+    <summary>Caso especial: publicación tardía en Lex100 y nota del letrado</summary>
+    <p class="hint">Solo si la Sala publicó la resolución en el sistema después de firmarla. La demora no desplaza la notificación: a la parte solo la salva haber dejado nota en cada día de nota hasta la publicación (acordadas CSJN 8/2012, 3/2015 punto 11, y 5/2020). Si dejó nota, queda notificada el primer martes o viernes hábil posterior a la publicación. Datos de la consulta pública del PJN: pestaña Actuaciones ("FIRMA DESPACHO") y pestaña Notas.</p>
+    <div class="grid">
+      <div><label>Publicación en Lex100 ("FIRMA DESPACHO")</label><input type="date" id="fPubRQ"></div>
+      <div><label>Panel "Notas" de la consulta del PJN (pegar tal cual) o fechas sueltas</label><textarea id="notasRQ" placeholder="04/11/2025	PÉREZ, JUAN	09:20 Hs, - 20...&#10;31/10/2025	PÉREZ, JUAN	09:04 Hs, - 20..."></textarea>
+        <div class="hint" id="notasInfoRQ"></div>
+        <div id="letrBoxRQ" class="hidden" style="margin-top:6px"><label>Letrado del recurrente</label><select id="letrRQ"></select></div></div>
+    </div>
+  </details>
+  <h2 style="margin-top:16px">Interposición del recurso (firma digital del letrado)</h2>
+  <div class="grid">
+    <div><label>Fecha</label><input type="date" id="fIntRQ"></div>
+    <div><label>Hora</label><input type="time" id="hIntRQ" step="1"></div>
+  </div>
+  <div class="hint">Tomar la leyenda "Digitally signed by … Date: AAAA.MM.DD HH:MM:SS" de la página de cierre del escrito (petitorio / "Será Justicia").</div>
+  <div style="margin-top:14px"><button class="btn" id="goRQ">Verificar Recurso de Queja</button></div>
+  <div id="outRQ" style="margin-top:14px"></div>
+</div>
+<div class="card">
+  <details>
+    <summary>Calendario de días inhábiles cargado (editable)</summary>
+    <p class="hint">Incluye feriados nacionales y de la Ciudad, ferias judiciales y asuetos del 01/10/2024 al 31/01/2027. Sábados y domingos son siempre inhábiles. Para agregar días: uno por línea, formato AAAA-MM-DD, o un rango AAAA-MM-DD..AAAA-MM-DD, con un texto opcional después de un espacio.</p>
+    <label>Días agregados por el usuario</label>
+    <textarea id="extra" placeholder="2026-12-24 Asueto&#10;2026-12-31 Asueto"></textarea>
+    <div id="calList" style="font-size:.82rem;margin-top:10px"></div>
+  </details>
+</div>
+<footer>Herramienta de apoyo, sin garantía: puede tener errores y se usa bajo responsabilidad de quien la usa. El resultado no reemplaza el control humano del expediente ni de las acordadas vigentes.<br><a href="https://github.com/derechoconia/verificador-tempestividad#readme" target="_blank" rel="noopener">Manual</a> · <a href="https://derechoconia.ar" target="_blank" rel="noopener">derechoconia.ar</a></footer>
+</main>
+
+<script id="logic">
+// ===== Calendario según el documento =====
+const FERIADOS = {
+  "2024-10-11":"Feriado turístico puente","2024-10-12":"Día del Respeto a la Diversidad Cultural","2024-11-18":"Día de la Soberanía Nacional (trasladado)","2024-12-08":"Inmaculada Concepción","2024-12-25":"Navidad","2024-12-31":"Fin de Año",
+  "2025-01-01":"Año Nuevo","2025-03-03":"Carnaval","2025-03-04":"Carnaval","2025-03-24":"Día de la Memoria","2025-04-02":"Veteranos de Malvinas","2025-04-17":"Jueves Santo","2025-04-18":"Viernes Santo","2025-05-01":"Día del Trabajador","2025-05-02":"Puente turístico","2025-05-25":"Revolución de Mayo","2025-06-16":"Paso a la Inmortalidad de Güemes","2025-06-20":"Paso a la Inmortalidad de Belgrano","2025-07-09":"Día de la Independencia","2025-08-15":"Puente turístico","2025-08-17":"Paso a la Inmortalidad de San Martín","2025-10-10":"Puente turístico","2025-10-12":"Día del Respeto a la Diversidad Cultural","2025-11-21":"Puente turístico","2025-11-24":"Día de la Soberanía Nacional","2025-12-08":"Inmaculada Concepción","2025-12-24":"Dispuesto por el Consejo de la Magistratura","2025-12-25":"Navidad","2025-12-31":"Fin de Año (Consejo de la Magistratura)",
+  "2026-01-01":"Año Nuevo","2026-02-16":"Carnaval","2026-02-17":"Carnaval","2026-03-23":"Puente turístico","2026-03-24":"Día de la Memoria","2026-04-02":"Malvinas / Jueves Santo","2026-04-03":"Viernes Santo","2026-05-01":"Día del Trabajador","2026-05-25":"Revolución de Mayo","2026-06-15":"Paso a la Inmortalidad de Güemes (trasladado)","2026-06-20":"Paso a la Inmortalidad de Belgrano","2026-07-09":"Día de la Independencia","2026-07-10":"Puente turístico","2026-08-17":"Paso a la Inmortalidad de San Martín","2026-10-12":"Día del Respeto a la Diversidad Cultural","2026-11-09":"Feriado nacional Visita Papa León XIV","2026-11-10":"Feriado CABA Visita Papa León XIV","2026-11-16":"Día del judicial","2026-11-23":"Día de la Soberanía Nacional (trasladado)","2026-12-07":"Puente turístico","2026-12-08":"Inmaculada Concepción","2026-12-24":"Asueto (Consejo de la Magistratura)","2026-12-25":"Navidad","2026-12-31":"Fin de Año (Consejo de la Magistratura)"
+};
+const RANGOS = [
+  ["2024-01-01","2024-01-31","Feria judicial de verano"],
+  ["2024-07-15","2024-07-26","Feria judicial de invierno"],
+  ["2025-01-01","2025-01-31","Feria judicial de verano"],
+  ["2025-02-03","2025-02-14","Suspensión TSJ CABA (recursos Ley 402)"],
+  ["2025-07-21","2025-08-01","Feria judicial de invierno"],
+  ["2026-01-01","2026-01-31","Feria judicial de verano"],
+  ["2026-07-20","2026-07-31","Feria judicial de invierno"],
+  ["2027-01-01","2027-01-31","Feria judicial de verano"]
+];
+const COBERTURA = ["2024-10-01","2027-01-31"];
+const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+
+function d(s){const [y,m,dd]=s.split("-").map(Number);return new Date(Date.UTC(y,m-1,dd));}
+function s(dt){return dt.toISOString().slice(0,10);}
+function add(str,n){const x=d(str);x.setUTCDate(x.getUTCDate()+n);return s(x);}
+function dow(str){return d(str).getUTCDay();}
+function fmt(str){const [y,m,dd]=str.split("-");return DIAS[dow(str)]+" "+dd+"/"+m+"/"+y;}
+
+function parseExtra(txt){
+  const fer={},rng=[];
+  (txt||"").split("\n").forEach(l=>{
+    l=l.trim(); if(!l) return;
+    const m=l.match(/^(\d{4}-\d{2}-\d{2})(?:\.\.(\d{4}-\d{2}-\d{2}))?\s*(.*)$/);
+    if(!m) return;
+    if(m[2]) rng.push([m[1],m[2],m[3]||"Inhábil agregado"]); else fer[m[1]]=m[3]||"Inhábil agregado";
+  });
+  return {fer,rng};
+}
+
+function motivoInhabil(str,extra){
+  const w=dow(str);
+  if(w===6) return "Sábado";
+  if(w===0) return "Domingo";
+  if(FERIADOS[str]) return FERIADOS[str];
+  if(extra && extra.fer[str]) return extra.fer[str];
+  for(const r of RANGOS.concat(extra?extra.rng:[])) if(str>=r[0]&&str<=r[1]) return r[2];
+  return null;
+}
+
+function siguienteHabil(str,extra){let x=add(str,1);while(motivoInhabil(x,extra))x=add(x,1);return x;}
+
+// Días de nota: primer martes o viernes posterior a la resolución; si es inhábil, el próximo martes o viernes hábil.
+// Caso especial (publicación tardía en Lex100): un día de nota anterior o igual a la publicación se saltea
+// solo si el letrado dejó nota ese día. Sin nota, la publicación tardía no desplaza la notificación.
+function notificacionNota(res,extra,esp){
+  const salteados=[];
+  const pub=esp&&esp.pub, notas=(esp&&esp.notas)||new Set();
+  let x=add(res,1);
+  for(let i=0;i<400;i++){
+    const w=dow(x);
+    if(w===2||w===5){
+      const m=motivoInhabil(x,extra);
+      if(m) salteados.push([x,m]);
+      else if(pub && x<=pub && notas.has(x)) salteados.push([x,"el letrado dejó nota y la resolución todavía no estaba publicada (se publicó el "+fmt(pub)+")"]);
+      else return {fecha:x,salteados,sinNotaAntesPub:!!(pub && x<=pub)};
+    }
+    x=add(x,1);
+  }
+  return null;
+}
+
+// Lee el panel "Notas" de la consulta pública del PJN pegado tal cual (fecha · interviniente · hora)
+// o fechas sueltas. Ignora encabezados, paginación y el total.
+function parseNotas(txt){
+  const filas=[];
+  (txt||"").split(/\r?\n/).forEach(l=>{
+    const re=/(\d{4})-(\d{2})-(\d{2})|(\d{1,2})\/(\d{1,2})\/(\d{4})/g; let m, first=true;
+    while((m=re.exec(l))){
+      const iso=m[1]?m[1]+"-"+m[2]+"-"+m[3]:m[6]+"-"+m[5].padStart(2,"0")+"-"+m[4].padStart(2,"0");
+      let nombre="", hora="";
+      if(first){
+        const resto=l.slice(m.index+m[0].length);
+        const h=resto.match(/(\d{1,2}):(\d{2})/);
+        nombre=(h?resto.slice(0,h.index):resto).replace(/[\t,;\-]+/g," ").replace(/\s+/g," ").trim().toUpperCase();
+        if(/^\d+$/.test(nombre)) nombre="";
+        if(h) hora=h[1].padStart(2,"0")+":"+h[2];
+      }
+      filas.push({fecha:iso,nombre,hora}); first=false;
+    }
+  });
+  const nombres=[...new Set(filas.map(f=>f.nombre).filter(Boolean))].sort();
+  return {filas,nombres};
+}
+
+function calcular(p){
+  const extra=parseExtra(p.extra);
+  const plazo=p.recurso==="RQ"?5:10;
+  const warns=[];
+  let notif,salteados=[],nota_info=null;
+  if(p.modo==="NOTA"){
+    const np=parseNotas(p.notas);
+    const pegado=!!(p.notas||"").trim();
+    let filas=np.filas;
+    if(p.letrado) filas=filas.filter(f=>f.nombre===p.letrado);
+    else if(np.nombres.length>1) warns.push("El panel tiene notas de más de un letrado ("+np.nombres.join(", ")+") y se tomaron todas. Elegir el letrado del recurrente.");
+    // Acordada 5/2020: nota remota hasta las 20 h
+    const tarde=filas.filter(f=>f.hora && f.hora>"20:00");
+    tarde.forEach(f=>warns.push("La nota del "+fmt(f.fecha)+" se dejó a las "+f.hora+" hs, después de las 20 h (acordada 5/2020): no se computa."));
+    const set=new Set(filas.filter(f=>!(f.hora && f.hora>"20:00")).map(f=>f.fecha));
+    const esp=p.fPub?{pub:p.fPub,notas:set}:null;
+    const r=notificacionNota(p.fRes,extra,esp); notif=r.fecha; salteados=r.salteados;
+    nota_info={leidas:np.filas.length,usadas:filas.length};
+    if(pegado && !np.filas.length) warns.push("No se encontró ninguna fecha en el texto pegado como notas.");
+    if(set.size && !p.fPub) warns.push("Se cargaron notas pero no la fecha de publicación en Lex100: sin ella las notas no se computan.");
+    if(p.fPub){
+      if(p.fPub<p.fRes) warns.push("La fecha de publicación es anterior a la firma: revisar.");
+      // Días de nota hábiles entre la firma y la publicación: ¿hubo nota en cada uno?
+      const diasNota=[]; for(let x=add(p.fRes,1);x<=p.fPub;x=add(x,1)){const w=dow(x); if((w===2||w===5)&&!motivoInhabil(x,extra)) diasNota.push(x);}
+      const fechasPanel=np.filas.map(f=>f.fecha).sort();
+      if(!pegado) warns.push("Caso especial sin notas cargadas: si el letrado no dejó nota, la publicación tardía no desplaza la notificación. Pegar el panel \"Notas\" del PJN para controlarlo.");
+      else if(fechasPanel.length && diasNota.length){
+        const min=fechasPanel[0], max=fechasPanel[fechasPanel.length-1];
+        if(min>diasNota[0]) warns.push("El panel pegado empieza el "+fmt(min)+", después del primer día de nota del período ("+fmt(diasNota[0])+"). Las notas vienen paginadas: pegar también la página anterior.");
+        if(max<diasNota[diasNota.length-1]) warns.push("El panel pegado termina el "+fmt(max)+". Si hay notas más nuevas en otra página, pegarlas también.");
+      }
+      if(pegado && np.filas.length && diasNota.length && !diasNota.some(x=>set.has(x))) warns.push("No hubo nota del letrado en ningún día de nota entre la firma y la publicación ("+diasNota.map(fmt).join(", ")+").");
+      set.forEach(n=>{const w=dow(n); if(w!==2&&w!==5 && n>p.fRes && n<=p.fPub) warns.push("La nota del "+fmt(n)+" no cae en día de nota (martes o viernes): no se computa.");});
+      if(r.sinNotaAntesPub) warns.push("Caso especial: la resolución se publicó el "+fmt(p.fPub)+", pero el "+fmt(notif)+" no hay nota del letrado. La publicación tardía no desplaza la notificación.");
+    }
+  } else {
+    notif=p.fCed;
+    const m=motivoInhabil(notif,extra);
+    if(m) warns.push("La fecha de notificación por cédula cae en un día inhábil ("+m+"). El cómputo igual arranca el día hábil siguiente; revisar.");
+  }
+  // Cómputo
+  const filas=[]; let x=notif, n=0;
+  while(n<plazo){
+    x=add(x,1);
+    const m=motivoInhabil(x,extra);
+    if(m) filas.push({fecha:x,dia:null,motivo:m});
+    else {n++; filas.push({fecha:x,dia:n});}
+  }
+  const venc=x;
+  const gracia=siguienteHabil(venc,extra);
+  const limite=gracia+"T"+(p.hGracia||"09:30").slice(0,5)+":00";
+  const hi=p.hInt||"00:00"; const inter=p.fInt+"T"+(hi.length===5?hi+":00":hi.slice(0,8));
+  let resultado, detalle;
+  if(p.fInt<=venc){
+    resultado="TEMPESTIVO";
+    detalle="Interpuesto dentro del plazo (vencía el "+fmt(venc)+").";
+    if(p.fInt<=notif) warns.push("La firma del escrito es anterior o igual a la fecha de notificación: presentación anticipada. Verificar.");
+  } else if(inter<=limite){
+    resultado="TEMPESTIVO (plazo de gracia)";
+    detalle="Interpuesto dentro del plazo de gracia, que vencía el "+fmt(gracia)+" a las "+(p.hGracia||"09:30")+" hs.";
+    if(!p.hInt) warns.push("No se cargó la hora de la firma digital: se asumió 00:00. Cargarla para confirmar el plazo de gracia.");
+  } else {
+    resultado="EXTEMPORÁNEO";
+    detalle="El plazo vencía el "+fmt(venc)+" y el de gracia el "+fmt(gracia)+" a las "+(p.hGracia||"09:30")+" hs.";
+    if(p.fInt===gracia && !p.hInt) warns.push("Se presentó el día del plazo de gracia pero no se cargó la hora: el resultado depende de ella.");
+  }
+  const fechas=[p.fRes,p.fCed,p.fPub,p.fInt,gracia].filter(Boolean);
+  if(fechas.some(f=>f<COBERTURA[0]||f>COBERTURA[1])) warns.push("Alguna fecha queda fuera del calendario cargado (01/10/2024 a 31/01/2027). Los feriados de ese período no están contemplados.");
+  return {plazo,notif,salteados,filas,venc,gracia,resultado,detalle,warns,nota_info};
+}
+</script>
+
+<script>
+const $=id=>document.getElementById(id);
+const CFG={RI:{gracia:"09:30"},RQ:{gracia:"11:00"}};
+const modo={RI:"NOTA",RQ:"NOTA"};
+function refresh(k){
+  const nota=modo[k]==="NOTA";
+  const fallo=k==="RI"?"la sentencia de la Sala":"la resolución de la Sala que denegó el RI";
+  $("esp"+k).classList.toggle("hidden",!nota);
+  $("lblF"+k).textContent=nota?"Fecha de firma de "+fallo:"Fecha de notificación por cédula";
+  $("hint"+k).textContent=nota?"Queda notificada el primer martes o viernes hábil posterior a la firma. Se presume ministerio legis si no dice \"Notifíquese\" ni hay cédula con cargo de recepción.":"Se toma la fecha de recepción de la cédula. El plazo corre desde el día hábil siguiente.";
+}
+["RI","RQ"].forEach(k=>{
+  $("seg"+k).querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    $("seg"+k).querySelectorAll("button").forEach(z=>z.classList.remove("on"));
+    b.classList.add("on"); modo[k]=b.dataset.v; refresh(k);
+  });
+  refresh(k);
+  $("notas"+k).addEventListener("input",()=>leerPanel(k));
+  $("go"+k).onclick=()=>verificar(k);
+});
+
+function leerPanel(k){
+  const np=parseNotas($("notas"+k).value), sel=$("letr"+k), prev=sel.value;
+  const n=np.filas.length;
+  $("notasInfo"+k).textContent=n?("Se leyeron "+n+" nota(s)"+(n?", del "+fmt(np.filas.map(f=>f.fecha).sort()[0])+" al "+fmt(np.filas.map(f=>f.fecha).sort()[n-1]):"")+"."):($("notas"+k).value.trim()?"No se encontró ninguna fecha.":"");
+  sel.innerHTML='<option value="">Todos</option>'+np.nombres.map(x=>'<option'+(x===prev?' selected':'')+'>'+x.replace(/</g,"&lt;")+'</option>').join("");
+  if(np.nombres.length===1) sel.value=np.nombres[0];
+  $("letrBox"+k).classList.toggle("hidden",np.nombres.length<2);
+}
+
+function verificar(k){
+  const nota=modo[k]==="NOTA";
+  const p={recurso:k,modo:modo[k],fRes:nota?$("fNot"+k).value:"",fCed:nota?"":$("fNot"+k).value,
+    fPub:nota?$("fPub"+k).value:"",notas:nota?$("notas"+k).value:"",letrado:nota?$("letr"+k).value:"",
+    fInt:$("fInt"+k).value,hInt:$("hInt"+k).value,hGracia:CFG[k].gracia,extra:$("extra").value};
+  const out=$("out"+k);
+  if(!$("fNot"+k).value||!p.fInt){out.innerHTML='<div class="verdict v-warn">Faltan fechas para calcular.</div>';return;}
+  const r=calcular(p);
+  const cls=r.resultado.startsWith("EXTEMP")?"v-bad":"v-ok";
+  const icon=cls==="v-ok"?"✔ ":"✖ ";
+  let h='<div class="verdict big '+cls+'">'+icon+r.resultado+'</div><p>'+r.detalle+'</p><div class="kv">';
+  if(nota){
+    h+='<b>Resolución firmada</b><span>'+fmt(p.fRes)+'</span>';
+    if(p.fPub) h+='<b>Publicación en Lex100</b><span>'+fmt(p.fPub)+' (caso especial)</span>';
+    if(p.fPub && r.nota_info && r.nota_info.leidas) h+='<b>Notas consideradas</b><span>'+r.nota_info.usadas+' de '+r.nota_info.leidas+' leídas'+(p.letrado?' ('+p.letrado.replace(/</g,"&lt;")+')':'')+'</span>';
+    r.salteados.forEach(z=>{h+='<b>Día de nota salteado</b><span>'+fmt(z[0])+' ('+z[1]+')</span>';});
+    h+='<b>Notificación (ministerio legis)</b><span>'+fmt(r.notif)+'</span>';
+  } else {
+    h+='<b>Notificación (cédula)</b><span>'+fmt(r.notif)+'</span>';
+  }
+  h+='<b>Vencimiento</b><span>'+fmt(r.venc)+'</span>';
+  h+='<b>Plazo de gracia</b><span>'+fmt(r.gracia)+' hasta las '+p.hGracia+' hs</span>';
+  h+='<b>Interposición</b><span>'+fmt(p.fInt)+(p.hInt?" · "+p.hInt+" hs":"")+'</span></div>';
+  if(r.warns.length) h+='<ul class="warns">'+r.warns.map(w=>'<li>'+w+'</li>').join("")+'</ul>';
+  h+='<details style="margin-top:10px"><summary>Cómputo día por día</summary><table><tr><th>Fecha</th><th>Día del plazo</th><th>Observación</th></tr>';
+  r.filas.forEach(f=>{h+='<tr class="'+(f.dia?(f.fecha===r.venc?"hl":""):"skip")+'"><td>'+fmt(f.fecha)+'</td><td>'+(f.dia||"—")+'</td><td>'+(f.motivo||(f.fecha===r.venc?"Vencimiento":""))+'</td></tr>';});
+  h+='<tr class="hl"><td>'+fmt(r.gracia)+'</td><td>gracia</td><td>Hasta las '+p.hGracia+' hs</td></tr></table></details>';
+  out.innerHTML=h;
+}
+
+(function(){
+  let h='<table><tr><th>Fecha</th><th>Motivo</th></tr>';
+  Object.keys(FERIADOS).sort().forEach(k=>h+='<tr><td>'+fmt(k)+'</td><td>'+FERIADOS[k]+'</td></tr>');
+  RANGOS.forEach(r=>h+='<tr><td>'+r[0].split("-").reverse().join("/")+' al '+r[1].split("-").reverse().join("/")+'</td><td>'+r[2]+'</td></tr>');
+  $("calList").innerHTML=h+'</table>';
+})();
+</script>
+</body>
+</html>
