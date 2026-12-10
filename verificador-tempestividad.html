@@ -36,7 +36,7 @@
   textarea{width:100%;min-height:80px;font-family:ui-monospace,monospace;font-size:.85rem;border:1px solid var(--line);border-radius:6px;padding:8px}
   .hidden{display:none}
   .esp{margin-top:12px;border:1px dashed var(--line);border-radius:8px;padding:10px 12px}
-  .esp textarea{min-height:60px}
+  .esp textarea{min-height:200px;resize:vertical}
   footer{font-size:.75rem;color:var(--muted);text-align:center;padding:10px 0 24px}
   footer a{color:var(--navy)}
 </style>
@@ -191,8 +191,14 @@ function notificacionNota(res,extra,esp){
 
 // Lee el panel "Notas" de la consulta pública del PJN pegado tal cual (fecha · interviniente · hora)
 // o fechas sueltas. Ignora encabezados, paginación y el total.
+// El letrado puede venir en el mismo renglón que la fecha o en el siguiente ("NOMBRE - CUIT").
+function nombreLetrado(s){
+  const n=s.replace(/\d{1,2}:\d{2}(:\d{2})?/g," ").replace(/\bhs\b\.?/gi," ").replace(/\d+/g," ")
+    .replace(/[\t,;\-]+/g," ").replace(/\s+/g," ").trim().toUpperCase();
+  return /[A-ZÁÉÍÓÚÜÑ]{2}/.test(n)?n:"";
+}
 function parseNotas(txt){
-  const filas=[];
+  const filas=[]; let pend=null; // pend: última nota, a la espera del letrado en otro renglón
   (txt||"").split(/\r?\n/).forEach(l=>{
     const re=/(\d{4})-(\d{2})-(\d{2})|(\d{1,2})\/(\d{1,2})\/(\d{4})/g; let m, first=true;
     while((m=re.exec(l))){
@@ -201,11 +207,17 @@ function parseNotas(txt){
       if(first){
         const resto=l.slice(m.index+m[0].length);
         const h=resto.match(/(\d{1,2}):(\d{2})/);
-        nombre=(h?resto.slice(0,h.index):resto).replace(/[\t,;\-]+/g," ").replace(/\s+/g," ").trim().toUpperCase();
-        if(/^\d+$/.test(nombre)) nombre="";
+        nombre=nombreLetrado(resto);
         if(h) hora=h[1].padStart(2,"0")+":"+h[2];
       }
-      filas.push({fecha:iso,nombre,hora}); first=false;
+      const f={fecha:iso,nombre,hora}; filas.push(f); pend=nombre?null:f; first=false;
+    }
+    if(!first || !pend) return;
+    const h=l.match(/(\d{1,2}):(\d{2})/);
+    if(h && !pend.hora) pend.hora=h[1].padStart(2,"0")+":"+h[2];
+    if(/-\s*\d{11}\s*$/.test(l)){
+      const n=nombreLetrado(l);
+      if(n){ pend.nombre=n; pend=null; }
     }
   });
   const nombres=[...new Set(filas.map(f=>f.nombre).filter(Boolean))].sort();

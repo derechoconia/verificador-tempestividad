@@ -133,7 +133,7 @@ El código se distribuye con **licencia MIT** (ver [LICENSE](LICENSE)): se puede
 
 | Archivo | Fecha | Huella SHA-256 |
 |---|---|---|
-| `verificador-tempestividad.html` | 08/12/2026 | `31d547f4e29ed23c9520c23699cfde434078b10a0b289b754a57616088c5c6bd` |
+| `verificador-tempestividad.html` | 10/12/2026 | `e2edc6d3376511524ff4f9bc644dc866ecbbc45445185517e339ca08078a74f7` |
 
 Para comprobar que el archivo es el original, en Windows abrí PowerShell en la carpeta del archivo y escribí `Get-FileHash verificador-tempestividad.html`. El código tiene que coincidir con el publicado.
 
