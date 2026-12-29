@@ -110,6 +110,7 @@ Denegatoria del RI firmada el viernes 31/10/2025 y publicada el jueves 06/11/202
 
 - Cubre del **01/10/2024 al 31/01/2027**. Si alguna fecha queda afuera, la herramienta lo avisa.
 - La lista completa se ve en «Calendario de días inhábiles cargado».
+- El **20/10/2026** está cargado como inhábil (Acordada CSJN 26/2026 y Res. Presidencia CM CABA 1127/2026). Como no se encontró una acordada del TSJ para ese día, en el recurso de queja la herramienta avisa cuando el plazo lo atraviesa y muestra el vencimiento que resultaría de contarlo como hábil.
 - En **Días agregados por el usuario** se pueden sumar días inhábiles para un cálculo: uno por línea (`2026-12-24 Asueto`) o un rango (`2027-02-08..2027-02-09 Carnaval`). **No se guardan:** se pierden al recargar o cerrar la página, y no los ve nadie más.
 - Los días cargados de base no se pueden quitar desde la página. Para corregir el calendario hay que modificar el archivo.
 

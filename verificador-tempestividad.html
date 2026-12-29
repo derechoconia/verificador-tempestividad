@@ -137,6 +137,9 @@ const RANGOS = [
   ["2026-07-20","2026-07-31","Feria judicial de invierno"],
   ["2027-01-01","2027-01-31","Feria judicial de verano"]
 ];
+// Inhábiles dispuestos por la CSJN y el Consejo de la Magistratura de la Ciudad sin acordada propia del TSJ a la vista.
+// Se computan como inhábiles, pero en la queja se avisa: el plazo corre ante el TSJ.
+const SIN_NORMA_TSJ = {"2026-10-20":"no se encontró una acordada del TSJ que lo declare inhábil"};
 const COBERTURA = ["2024-10-01","2027-01-31"];
 const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 
@@ -290,6 +293,16 @@ function calcular(p){
     detalle="El plazo vencía el "+fmt(venc)+" y el de gracia el "+fmt(gracia)+" a las "+(p.hGracia||"09:30")+" hs.";
     if(p.fInt===gracia && !p.hInt) warns.push("Se presentó el día del plazo de gracia pero no se cargó la hora: el resultado depende de ella.");
   }
+  if(p.recurso==="RQ") Object.keys(SIN_NORMA_TSJ).forEach(f=>{
+    if(f<=notif || f>gracia || dow(f)===0 || dow(f)===6) return;
+    const habil=y=>y===f || !motivoInhabil(y,extra);
+    let y=notif, k=0;
+    while(k<plazo){y=add(y,1); if(habil(y)) k++;}
+    let g=add(y,1); while(!habil(g)) g=add(g,1);
+    const enTerminoAlt=p.fInt<=y || inter<=g+"T"+(p.hGracia||"09:30").slice(0,5)+":00";
+    const cambia=resultado!=="EXTEMPORÁNEO" && !enTerminoAlt;
+    warns.push("El "+fmt(f)+" se tomó como inhábil, pero "+SIN_NORMA_TSJ[f]+". Si se lo contara como hábil, el plazo vencería el "+fmt(y)+" y el de gracia el "+fmt(g)+" a las "+(p.hGracia||"09:30")+" hs. "+(cambia?"En ese caso la queja sería EXTEMPORÁNEA: confirmarlo antes de dictaminar.":"La conclusión no cambia."));
+  });
   const fechas=[p.fRes,p.fCed,p.fPub,p.fInt,gracia].filter(Boolean);
   if(fechas.some(f=>f<COBERTURA[0]||f>COBERTURA[1])) warns.push("Alguna fecha queda fuera del calendario cargado (01/10/2024 a 31/01/2027). Los feriados de ese período no están contemplados.");
   return {plazo,notif,salteados,filas,venc,gracia,resultado,detalle,warns,nota_info};
