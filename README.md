@@ -110,14 +110,8 @@ Denegatoria del RI firmada el viernes 31/10/2025 y publicada el jueves 06/11/202
 
 - Cubre del **01/10/2024 al 31/01/2027**. Si alguna fecha queda afuera, la herramienta lo avisa.
 - La lista completa se ve en «Calendario de días inhábiles cargado».
-- **Algunos días dependen del tribunal.** El plazo del recurso de inconstitucionalidad y la notificación de la denegatoria corren ante la Cámara Nacional y siguen lo que dispone la Corte. Los 5 días de la queja corren ante el TSJ: los días declarados inhábiles solo por el Consejo de la Magistratura de la Ciudad se cuentan como hábiles, salvo acordada del TSJ.
-
-| Fecha | RI y notificación de la denegatoria | Plazo de la queja |
-|---|---|---|
-| 21 y 22/04/2026 | Inhábiles (Res. CSJN 926/2026) | Hábiles, con aviso (la Res. Presidencia CM CABA 425/2026 excluye al TSJ) |
-| 20/10/2026 | Inhábil (Acordada CSJN 26/2026) | Hábil, con aviso y vencimiento alternativo (Res. Presidencia CM CABA 1127/2026) |
-| 17/11/2026 | Hábil | Hábil, con aviso y vencimiento alternativo (Res. Presidencia CM CABA 1258/2026) |
-
+- **Qué inhábiles se cargan.** Además de los feriados, los que declaran la Corte Suprema y el TSJ. Los del Consejo de la Magistratura de la Ciudad no se cargan, porque no alcanzan al TSJ.
+- **Los de la Corte** rigen para el recurso de inconstitucionalidad y para la notificación de la denegatoria, que corren ante la Cámara Nacional. No se descuentan de los 5 días de la queja, que corren ante el TSJ, salvo que el TSJ también los declare. Es el caso del 21 y 22/04/2026 (Res. CSJN 926/2026) y del 20/10/2026 (Acordada CSJN 26/2026).
 - En **Días agregados por el usuario** se pueden sumar días inhábiles para un cálculo: uno por línea (`2026-12-24 Asueto`) o un rango (`2027-02-08..2027-02-09 Carnaval`). **No se guardan:** se pierden al recargar o cerrar la página, y no los ve nadie más.
 - Los días cargados de base no se pueden quitar desde la página. Para corregir el calendario hay que modificar el archivo.
 
