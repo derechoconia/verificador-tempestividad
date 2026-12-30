@@ -143,6 +143,9 @@ const SIN_NORMA_TSJ = {"2026-10-20":"no se encontró una acordada del TSJ que lo
 // Inhábiles solo de la Ciudad: cuentan para el plazo de la queja ante el TSJ. No rigen para el RI
 // ni para la notificación de la denegatoria, que tramitan ante la Cámara Nacional.
 const SOLO_QUEJA = {"2026-11-17":"Día inhábil solo en la Ciudad (Res. Presidencia CM CABA 1258/2026)"};
+// Inhábiles solo de la justicia nacional: rigen para el RI y para la notificación de la denegatoria.
+// No se descuentan del plazo de la queja: la Res. Presidencia CM CABA 425/2026 excluye al TSJ.
+const SOLO_NACIONAL = {"2026-04-21":"Día inhábil solo en la justicia nacional y federal (Res. CSJN 926/2026)","2026-04-22":"Día inhábil solo en la justicia nacional y federal (Res. CSJN 926/2026)"};
 const COBERTURA = ["2024-10-01","2027-01-31"];
 const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 
@@ -170,6 +173,7 @@ function motivoInhabil(str,extra,queja){
   if(w===0) return "Domingo";
   if(FERIADOS[str]) return FERIADOS[str];
   if(queja && SOLO_QUEJA[str]) return SOLO_QUEJA[str];
+  if(!queja && SOLO_NACIONAL[str]) return SOLO_NACIONAL[str];
   if(extra && extra.fer[str]) return extra.fer[str];
   for(const r of RANGOS.concat(extra?extra.rng:[])) if(str>=r[0]&&str<=r[1]) return r[2];
   return null;
@@ -299,6 +303,10 @@ function calcular(p){
     detalle="El plazo vencía el "+fmt(venc)+" y el de gracia el "+fmt(gracia)+" a las "+(p.hGracia||"09:30")+" hs.";
     if(p.fInt===gracia && !p.hInt) warns.push("Se presentó el día del plazo de gracia pero no se cargó la hora: el resultado depende de ella.");
   }
+  if(queja){
+    const contados=Object.keys(SOLO_NACIONAL).filter(f=>f>notif && f<=gracia && !motivoInhabil(f,extra,true));
+    if(contados.length) warns.push("Se contó como hábil para la queja: "+contados.map(fmt).join(" y ")+". "+(contados.length>1?"Son inhábiles":"Es inhábil")+" en la justicia nacional, pero la resolución de la Ciudad excluye al TSJ. Si hubiera una acordada propia del TSJ, cargar la fecha en \"Días agregados por el usuario\".");
+  }
   if(queja) Object.keys(SIN_NORMA_TSJ).forEach(f=>{
     if(f<=notif || f>gracia || dow(f)===0 || dow(f)===6) return;
     const habil=y=>y===f || !motivoInhabil(y,extra,true);
@@ -379,6 +387,7 @@ function verificar(k){
   let h='<table><tr><th>Fecha</th><th>Motivo</th></tr>';
   const TODOS={...FERIADOS};
   Object.keys(SOLO_QUEJA).forEach(k=>TODOS[k]=SOLO_QUEJA[k]+". Se computa solo en el plazo de la queja.");
+  Object.keys(SOLO_NACIONAL).forEach(k=>TODOS[k]=SOLO_NACIONAL[k]+". No se descuenta del plazo de la queja.");
   Object.keys(TODOS).sort().forEach(k=>h+='<tr><td>'+fmt(k)+'</td><td>'+TODOS[k]+'</td></tr>');
   RANGOS.forEach(r=>h+='<tr><td>'+r[0].split("-").reverse().join("/")+' al '+r[1].split("-").reverse().join("/")+'</td><td>'+r[2]+'</td></tr>');
   $("calList").innerHTML=h+'</table>';
