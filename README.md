@@ -110,9 +110,14 @@ Denegatoria del RI firmada el viernes 31/10/2025 y publicada el jueves 06/11/202
 
 - Cubre del **01/10/2024 al 31/01/2027**. Si alguna fecha queda afuera, la herramienta lo avisa.
 - La lista completa se ve en «Calendario de días inhábiles cargado».
-- El **20/10/2026** está cargado como inhábil (Acordada CSJN 26/2026 y Res. Presidencia CM CABA 1127/2026). Como no se encontró una acordada del TSJ para ese día, en el recurso de queja la herramienta avisa cuando el plazo lo atraviesa y muestra el vencimiento que resultaría de contarlo como hábil.
-- El **17/11/2026** (Res. Presidencia CM CABA 1258/2026) es inhábil solo en la Ciudad. Se descuenta únicamente del plazo de la queja, con el mismo aviso. No modifica el recurso de inconstitucionalidad ni la notificación de la denegatoria, que tramitan ante la Cámara Nacional.
-- El **21 y 22/04/2026** son inhábiles solo en la justicia nacional y federal (Res. CSJN 926/2026). Rigen para el recurso de inconstitucionalidad y para la notificación de la denegatoria. No se descuentan del plazo de la queja, porque la Res. Presidencia CM CABA 425/2026 excluye al TSJ; si el plazo los atraviesa, la herramienta lo avisa.
+- **Algunos días dependen del tribunal.** El plazo del recurso de inconstitucionalidad y la notificación de la denegatoria corren ante la Cámara Nacional y siguen lo que dispone la Corte. Los 5 días de la queja corren ante el TSJ: los días declarados inhábiles solo por el Consejo de la Magistratura de la Ciudad se cuentan como hábiles, salvo acordada del TSJ.
+
+| Fecha | RI y notificación de la denegatoria | Plazo de la queja |
+|---|---|---|
+| 21 y 22/04/2026 | Inhábiles (Res. CSJN 926/2026) | Hábiles, con aviso (la Res. Presidencia CM CABA 425/2026 excluye al TSJ) |
+| 20/10/2026 | Inhábil (Acordada CSJN 26/2026) | Hábil, con aviso y vencimiento alternativo (Res. Presidencia CM CABA 1127/2026) |
+| 17/11/2026 | Hábil | Hábil, con aviso y vencimiento alternativo (Res. Presidencia CM CABA 1258/2026) |
+
 - En **Días agregados por el usuario** se pueden sumar días inhábiles para un cálculo: uno por línea (`2026-12-24 Asueto`) o un rango (`2027-02-08..2027-02-09 Carnaval`). **No se guardan:** se pierden al recargar o cerrar la página, y no los ve nadie más.
 - Los días cargados de base no se pueden quitar desde la página. Para corregir el calendario hay que modificar el archivo.
 
