@@ -124,8 +124,8 @@
 // ===== Calendario según el documento =====
 const FERIADOS = {
   "2024-10-11":"Feriado turístico puente","2024-10-12":"Día del Respeto a la Diversidad Cultural","2024-11-18":"Día de la Soberanía Nacional (trasladado)","2024-12-08":"Inmaculada Concepción","2024-12-25":"Navidad","2024-12-31":"Fin de Año",
-  "2025-01-01":"Año Nuevo","2025-03-03":"Carnaval","2025-03-04":"Carnaval","2025-03-24":"Día de la Memoria","2025-04-02":"Veteranos de Malvinas","2025-04-17":"Jueves Santo","2025-04-18":"Viernes Santo","2025-05-01":"Día del Trabajador","2025-05-02":"Puente turístico","2025-05-25":"Revolución de Mayo","2025-06-16":"Paso a la Inmortalidad de Güemes","2025-06-20":"Paso a la Inmortalidad de Belgrano","2025-07-09":"Día de la Independencia","2025-08-15":"Puente turístico","2025-08-17":"Paso a la Inmortalidad de San Martín","2025-10-10":"Puente turístico","2025-10-12":"Día del Respeto a la Diversidad Cultural","2025-11-21":"Puente turístico","2025-11-24":"Día de la Soberanía Nacional","2025-12-08":"Inmaculada Concepción","2025-12-24":"Dispuesto por el Consejo de la Magistratura","2025-12-25":"Navidad","2025-12-31":"Fin de Año (Consejo de la Magistratura)",
-  "2026-01-01":"Año Nuevo","2026-02-16":"Carnaval","2026-02-17":"Carnaval","2026-03-23":"Puente turístico","2026-03-24":"Día de la Memoria","2026-04-02":"Malvinas / Jueves Santo","2026-04-03":"Viernes Santo","2026-05-01":"Día del Trabajador","2026-05-25":"Revolución de Mayo","2026-06-15":"Paso a la Inmortalidad de Güemes (trasladado)","2026-06-20":"Paso a la Inmortalidad de Belgrano","2026-07-09":"Día de la Independencia","2026-07-10":"Puente turístico","2026-08-17":"Paso a la Inmortalidad de San Martín","2026-10-12":"Día del Respeto a la Diversidad Cultural","2026-10-20":"Día inhábil (Acordada CSJN 26/2026 y Res. Presidencia CM CABA 1127/2026)","2026-11-09":"Feriado nacional Visita Papa León XIV","2026-11-10":"Feriado CABA Visita Papa León XIV","2026-11-16":"Día del judicial","2026-11-23":"Día de la Soberanía Nacional (trasladado)","2026-12-07":"Puente turístico","2026-12-08":"Inmaculada Concepción","2026-12-24":"Asueto (Consejo de la Magistratura)","2026-12-25":"Navidad","2026-12-31":"Fin de Año (Consejo de la Magistratura)"
+  "2025-01-01":"Año Nuevo","2025-03-03":"Carnaval","2025-03-04":"Carnaval","2025-03-24":"Día de la Memoria","2025-04-02":"Veteranos de Malvinas","2025-04-17":"Jueves Santo","2025-04-18":"Viernes Santo","2025-05-01":"Día del Trabajador","2025-05-02":"Puente turístico","2025-05-25":"Revolución de Mayo","2025-06-16":"Paso a la Inmortalidad de Güemes","2025-06-20":"Paso a la Inmortalidad de Belgrano","2025-07-09":"Día de la Independencia","2025-08-15":"Puente turístico","2025-08-17":"Paso a la Inmortalidad de San Martín","2025-10-10":"Puente turístico","2025-10-12":"Día del Respeto a la Diversidad Cultural","2025-11-21":"Puente turístico","2025-11-24":"Día de la Soberanía Nacional","2025-12-08":"Inmaculada Concepción","2025-12-24":"Feriado judicial (Acordadas CSJN 38/2025 y TSJ 63/2025)","2025-12-25":"Navidad","2025-12-31":"Feriado judicial (Acordadas CSJN 38/2025 y TSJ 63/2025)",
+  "2026-01-01":"Año Nuevo","2026-02-16":"Carnaval","2026-02-17":"Carnaval","2026-03-23":"Puente turístico","2026-03-24":"Día de la Memoria","2026-04-02":"Malvinas / Jueves Santo","2026-04-03":"Viernes Santo","2026-05-01":"Día del Trabajador","2026-05-25":"Revolución de Mayo","2026-06-15":"Paso a la Inmortalidad de Güemes (trasladado)","2026-06-20":"Paso a la Inmortalidad de Belgrano","2026-07-09":"Día de la Independencia","2026-07-10":"Puente turístico","2026-08-17":"Paso a la Inmortalidad de San Martín","2026-10-12":"Día del Respeto a la Diversidad Cultural","2026-11-09":"Feriado nacional Visita Papa León XIV","2026-11-10":"Feriado CABA Visita Papa León XIV","2026-11-16":"Día del judicial","2026-11-23":"Día de la Soberanía Nacional (trasladado)","2026-12-07":"Puente turístico","2026-12-08":"Inmaculada Concepción","2026-12-24":"Feriado judicial (Acordadas CSJN 42/2026 y TSJ 43/2026)","2026-12-25":"Navidad","2026-12-31":"Feriado judicial (Acordadas CSJN 42/2026 y TSJ 43/2026)"
 };
 const RANGOS = [
   ["2024-01-01","2024-01-31","Feria judicial de verano"],
@@ -137,9 +137,9 @@ const RANGOS = [
   ["2026-07-20","2026-07-31","Feria judicial de invierno"],
   ["2027-01-01","2027-01-31","Feria judicial de verano"]
 ];
-// Inhábiles dispuestos por la CSJN y el Consejo de la Magistratura de la Ciudad sin acordada propia del TSJ a la vista.
-// Se computan como inhábiles, pero en la queja se avisa: el plazo corre ante el TSJ.
-const SIN_NORMA_TSJ = {"2026-10-20":"no se encontró una acordada del TSJ que lo declare inhábil"};
+// Inhábiles declarados por la CSJN: rigen para el RI y para la notificación de la denegatoria (Cámara Nacional).
+// No se descuentan del plazo de la queja, que corre ante el TSJ, salvo acordada propia del TSJ.
+const SOLO_NACIONAL = {"2026-04-21":"Día inhábil solo en la justicia nacional y federal (Res. CSJN 926/2026)","2026-04-22":"Día inhábil solo en la justicia nacional y federal (Res. CSJN 926/2026)","2026-10-20":"Día inhábil en la justicia nacional y federal (Acordada CSJN 26/2026)"};
 const COBERTURA = ["2024-10-01","2027-01-31"];
 const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 
@@ -160,17 +160,19 @@ function parseExtra(txt){
   return {fer,rng};
 }
 
-function motivoInhabil(str,extra){
+// queja: true solo al contar el plazo y la gracia de la queja (ante el TSJ).
+function motivoInhabil(str,extra,queja){
   const w=dow(str);
   if(w===6) return "Sábado";
   if(w===0) return "Domingo";
   if(FERIADOS[str]) return FERIADOS[str];
+  if(!queja && SOLO_NACIONAL[str]) return SOLO_NACIONAL[str];
   if(extra && extra.fer[str]) return extra.fer[str];
   for(const r of RANGOS.concat(extra?extra.rng:[])) if(str>=r[0]&&str<=r[1]) return r[2];
   return null;
 }
 
-function siguienteHabil(str,extra){let x=add(str,1);while(motivoInhabil(x,extra))x=add(x,1);return x;}
+function siguienteHabil(str,extra,queja){let x=add(str,1);while(motivoInhabil(x,extra,queja))x=add(x,1);return x;}
 
 // Días de nota: primer martes o viernes posterior a la resolución; si es inhábil, el próximo martes o viernes hábil.
 // Caso especial (publicación tardía en Lex100): un día de nota anterior o igual a la publicación se saltea
@@ -268,15 +270,16 @@ function calcular(p){
     if(m) warns.push("La fecha de notificación por cédula cae en un día inhábil ("+m+"). El cómputo igual arranca el día hábil siguiente; revisar.");
   }
   // Cómputo
+  const queja=p.recurso==="RQ";
   const filas=[]; let x=notif, n=0;
   while(n<plazo){
     x=add(x,1);
-    const m=motivoInhabil(x,extra);
+    const m=motivoInhabil(x,extra,queja);
     if(m) filas.push({fecha:x,dia:null,motivo:m});
     else {n++; filas.push({fecha:x,dia:n});}
   }
   const venc=x;
-  const gracia=siguienteHabil(venc,extra);
+  const gracia=siguienteHabil(venc,extra,queja);
   const limite=gracia+"T"+(p.hGracia||"09:30").slice(0,5)+":00";
   const hi=p.hInt||"00:00"; const inter=p.fInt+"T"+(hi.length===5?hi+":00":hi.slice(0,8));
   let resultado, detalle;
@@ -293,16 +296,6 @@ function calcular(p){
     detalle="El plazo vencía el "+fmt(venc)+" y el de gracia el "+fmt(gracia)+" a las "+(p.hGracia||"09:30")+" hs.";
     if(p.fInt===gracia && !p.hInt) warns.push("Se presentó el día del plazo de gracia pero no se cargó la hora: el resultado depende de ella.");
   }
-  if(p.recurso==="RQ") Object.keys(SIN_NORMA_TSJ).forEach(f=>{
-    if(f<=notif || f>gracia || dow(f)===0 || dow(f)===6) return;
-    const habil=y=>y===f || !motivoInhabil(y,extra);
-    let y=notif, k=0;
-    while(k<plazo){y=add(y,1); if(habil(y)) k++;}
-    let g=add(y,1); while(!habil(g)) g=add(g,1);
-    const enTerminoAlt=p.fInt<=y || inter<=g+"T"+(p.hGracia||"09:30").slice(0,5)+":00";
-    const cambia=resultado!=="EXTEMPORÁNEO" && !enTerminoAlt;
-    warns.push("El "+fmt(f)+" se tomó como inhábil, pero "+SIN_NORMA_TSJ[f]+". Si se lo contara como hábil, el plazo vencería el "+fmt(y)+" y el de gracia el "+fmt(g)+" a las "+(p.hGracia||"09:30")+" hs. "+(cambia?"En ese caso la queja sería EXTEMPORÁNEA: confirmarlo antes de dictaminar.":"La conclusión no cambia."));
-  });
   const fechas=[p.fRes,p.fCed,p.fPub,p.fInt,gracia].filter(Boolean);
   if(fechas.some(f=>f<COBERTURA[0]||f>COBERTURA[1])) warns.push("Alguna fecha queda fuera del calendario cargado (01/10/2024 a 31/01/2027). Los feriados de ese período no están contemplados.");
   return {plazo,notif,salteados,filas,venc,gracia,resultado,detalle,warns,nota_info};
@@ -371,7 +364,9 @@ function verificar(k){
 
 (function(){
   let h='<table><tr><th>Fecha</th><th>Motivo</th></tr>';
-  Object.keys(FERIADOS).sort().forEach(k=>h+='<tr><td>'+fmt(k)+'</td><td>'+FERIADOS[k]+'</td></tr>');
+  const TODOS={...FERIADOS};
+  Object.keys(SOLO_NACIONAL).forEach(k=>TODOS[k]=SOLO_NACIONAL[k]+". No se descuenta del plazo de la queja.");
+  Object.keys(TODOS).sort().forEach(k=>h+='<tr><td>'+fmt(k)+'</td><td>'+TODOS[k]+'</td></tr>');
   RANGOS.forEach(r=>h+='<tr><td>'+r[0].split("-").reverse().join("/")+' al '+r[1].split("-").reverse().join("/")+'</td><td>'+r[2]+'</td></tr>');
   $("calList").innerHTML=h+'</table>';
 })();
